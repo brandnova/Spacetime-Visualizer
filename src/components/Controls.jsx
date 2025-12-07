@@ -1,6 +1,6 @@
 // src/components/Controls.jsx
 import { useState } from 'react';
-import { CONFIG, GRAVITATIONAL_MODELS, OBJECT_PRESETS, PERFORMANCE } from '../config/constants';
+import { CONFIG, GRAVITATIONAL_MODELS, OBJECT_PRESETS, PERFORMANCE, ORBITAL_PRESETS } from '../config/constants';
 import ObjectList from './ObjectList';
 import InfoPanel from './InfoPanel';
 
@@ -10,7 +10,8 @@ export default function Controls({
   onSelectObject,
   onAddObject,
   onDeleteObject,
-  onUpdateObject
+  onUpdateObject,
+  onLoadOrbitalPreset
 }) {
   const [activeTab, setActiveTab] = useState('objects');
   
@@ -129,6 +130,7 @@ export default function Controls({
             onAddObject={onAddObject}
             onDeleteObject={onDeleteObject}
             onUpdateObject={onUpdateObject}
+            onLoadOrbitalPreset={onLoadOrbitalPreset}
           />
         )}
         
@@ -152,13 +154,20 @@ function ObjectsTab({
   onSelectObject, 
   onAddObject, 
   onDeleteObject,
-  onUpdateObject 
+  onUpdateObject,
+  onLoadOrbitalPreset
 }) {
   const [showPresets, setShowPresets] = useState(false);
+  const [showOrbitalPresets, setShowOrbitalPresets] = useState(false);
   
   const handleAddPreset = (presetKey) => {
     onAddObject(presetKey);
     setShowPresets(false);
+  };
+  
+  const handleLoadOrbitalPreset = (presetKey) => {
+    onLoadOrbitalPreset(presetKey);
+    setShowOrbitalPresets(false);
   };
 
   return (
@@ -246,6 +255,71 @@ function ObjectsTab({
                   boxShadow: `0 0 8px ${preset.color}`
                 }} />
                 <span>{preset.name}</span>
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+      
+      {/* Load Orbital Preset Button */}
+      <div style={{ position: 'relative', marginBottom: '15px' }}>
+        <button
+          onClick={() => setShowOrbitalPresets(!showOrbitalPresets)}
+          style={{
+            width: '100%',
+            padding: '12px',
+            background: 'linear-gradient(135deg, #FF9800 0%, #FF5722 100%)',
+            border: 'none',
+            borderRadius: '6px',
+            color: '#fff',
+            cursor: 'pointer',
+            fontSize: '13px',
+            fontWeight: 'bold',
+            transition: 'all 0.2s'
+          }}
+        >
+          🌍 Load Orbital Preset
+        </button>
+        
+        {/* Orbital Preset Dropdown */}
+        {showOrbitalPresets && (
+          <div style={{
+            position: 'absolute',
+            top: '100%',
+            left: 0,
+            right: 0,
+            background: 'rgba(20, 20, 20, 0.95)',
+            border: '1px solid rgba(255, 255, 255, 0.2)',
+            borderRadius: '6px',
+            marginTop: '5px',
+            zIndex: 1000,
+            boxShadow: '0 4px 12px rgba(0, 0, 0, 0.5)'
+          }}>
+            {Object.entries(ORBITAL_PRESETS).map(([key, preset]) => (
+              <button
+                key={key}
+                onClick={() => handleLoadOrbitalPreset(key)}
+                style={{
+                  width: '100%',
+                  padding: '12px 15px',
+                  background: 'transparent',
+                  border: 'none',
+                  borderBottom: '1px solid rgba(255, 255, 255, 0.1)',
+                  color: '#f5f5f0',
+                  cursor: 'pointer',
+                  fontSize: '12px',
+                  textAlign: 'left',
+                  transition: 'background 0.2s'
+                }}
+                onMouseEnter={(e) => {
+                  e.currentTarget.style.background = 'rgba(255, 255, 255, 0.1)';
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.background = 'transparent';
+                }}
+              >
+                <div style={{ fontWeight: 'bold', marginBottom: '4px' }}>{preset.name}</div>
+                <div style={{ fontSize: '10px', color: '#888' }}>{preset.description}</div>
               </button>
             ))}
           </div>
@@ -380,6 +454,143 @@ function ObjectsTab({
             <div style={{ fontSize: '11px', color: '#888', marginTop: '5px' }}>
               {GRAVITATIONAL_MODELS[selectedObject.model]?.description}
             </div>
+          </div>
+          
+          {/* Orbital Controls */}
+          <div style={{
+            borderTop: '1px solid rgba(255, 255, 255, 0.1)',
+            paddingTop: '15px',
+            marginTop: '15px'
+          }}>
+            <h4 style={{ fontSize: '13px', marginTop: '0', marginBottom: '10px', color: '#FF9800' }}>
+              🌍 Orbital Mechanics
+            </h4>
+            
+            {/* Enable Orbit Toggle */}
+            <div style={{ marginBottom: '15px' }}>
+              <label style={{ display: 'flex', alignItems: 'center', gap: '10px', cursor: 'pointer', fontSize: '12px' }}>
+                <input
+                  type="checkbox"
+                  checked={selectedObject.isOrbiting || false}
+                  onChange={(e) => {
+                    const isEnabled = e.target.checked;
+                    onUpdateObject(selectedObject.id, {
+                      isOrbiting: isEnabled,
+                      orbitCenter: isEnabled && objects.length > 1 ? objects.find(o => o.id !== selectedObject.id)?.id : null
+                    });
+                  }}
+                  style={{ cursor: 'pointer' }}
+                />
+                <span>Enable Orbit</span>
+              </label>
+            </div>
+            
+            {/* Orbital Configuration (shown when orbit is enabled) */}
+            {selectedObject.isOrbiting && (
+              <>
+                {/* Orbit Center Selector */}
+                <div style={{ marginBottom: '15px' }}>
+                  <label style={{ display: 'block', fontSize: '12px', marginBottom: '5px' }}>
+                    Orbit Center:
+                  </label>
+                  <select
+                    value={selectedObject.orbitCenter || ''}
+                    onChange={(e) => {
+                      const centerId = parseInt(e.target.value);
+                      onUpdateObject(selectedObject.id, {
+                        orbitCenter: centerId
+                      });
+                    }}
+                    style={{
+                      width: '100%',
+                      padding: '8px',
+                      background: 'rgba(255, 255, 255, 0.1)',
+                      border: '1px solid rgba(255, 255, 255, 0.2)',
+                      borderRadius: '4px',
+                      color: '#f5f5f0',
+                      fontSize: '12px',
+                      cursor: 'pointer'
+                    }}
+                  >
+                    <option value="" style={{ background: '#1a1a1a' }}>Select object...</option>
+                    {objects.filter(obj => obj.id !== selectedObject.id).map(obj => (
+                      <option key={obj.id} value={obj.id} style={{ background: '#1a1a1a' }}>
+                        {obj.name}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                
+                {/* Orbit Radius */}
+                <div style={{ marginBottom: '15px' }}>
+                  <label style={{ display: 'block', fontSize: '12px' }}>
+                    Orbit Radius: {(selectedObject.orbitRadius || 0).toFixed(2)} units
+                    <input
+                      type="range"
+                      min="0.5"
+                      max="15"
+                      step="0.1"
+                      value={selectedObject.orbitRadius || 0}
+                      onChange={(e) => onUpdateObject(selectedObject.id, {
+                        orbitRadius: parseFloat(e.target.value)
+                      })}
+                      style={{ width: '100%', marginTop: '4px' }}
+                    />
+                  </label>
+                </div>
+                
+                {/* Orbit Speed */}
+                <div style={{ marginBottom: '15px' }}>
+                  <label style={{ display: 'block', fontSize: '12px' }}>
+                    Orbit Speed: {(selectedObject.orbitSpeed || 1.0).toFixed(1)}x
+                    <input
+                      type="range"
+                      min="0.1"
+                      max="5"
+                      step="0.1"
+                      value={selectedObject.orbitSpeed || 1.0}
+                      onChange={(e) => onUpdateObject(selectedObject.id, {
+                        orbitSpeed: parseFloat(e.target.value)
+                      })}
+                      style={{ width: '100%', marginTop: '4px' }}
+                    />
+                  </label>
+                  <div style={{ fontSize: '11px', color: '#888', marginTop: '5px' }}>
+                    1.0x = realistic orbital velocity
+                  </div>
+                </div>
+                
+                {/* Orbit Direction */}
+                <div style={{ marginBottom: '15px' }}>
+                  <label style={{ display: 'flex', alignItems: 'center', gap: '10px', cursor: 'pointer', fontSize: '12px' }}>
+                    <input
+                      type="checkbox"
+                      checked={selectedObject.orbitClockwise || false}
+                      onChange={(e) => onUpdateObject(selectedObject.id, {
+                        orbitClockwise: e.target.checked
+                      })}
+                      style={{ cursor: 'pointer' }}
+                    />
+                    <span>Clockwise Orbit</span>
+                  </label>
+                </div>
+                
+                {/* Show Trajectory */}
+                <div style={{ marginBottom: '15px' }}>
+                  <label style={{ display: 'flex', alignItems: 'center', gap: '10px', cursor: 'pointer', fontSize: '12px' }}>
+                    <input
+                      type="checkbox"
+                      checked={selectedObject.showOrbitPath !== false}
+                      onChange={(e) => onUpdateObject(selectedObject.id, {
+                        showOrbitPath: e.target.checked
+                      })}
+                      style={{ cursor: 'pointer' }}
+                    />
+                    <span>Show Orbit Path</span>
+                  </label>
+                </div>
+              </>
+            )}
           </div>
         </div>
       )}
