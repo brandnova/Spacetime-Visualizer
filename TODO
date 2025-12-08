@@ -1,0 +1,98 @@
+# Spacetime Visualizer - Future Features & Improvements
+
+## Personal notes
+Add a welcome message like a pop up that tells what it is and gives a short overview of the controls. It should use local storage to determine first-time visitors.
+
+## Visual Enhancements
+
+- [ ] Particle trails/motion blur - Show particle movement history
+- [ ] Grid lines - Optional reference grid overlay
+- [ ] Enhanced glow effects - Object halos based on mass/gravity
+- [ ] Wormhole visualization - Connect two black holes with tunnel effect
+- [ ] Gravitational lensing - Light bending around massive objects
+- [ ] Time dilation visualization - Color/speed changes near massive objects
+
+## Physics & Simulation
+
+- [ ] Collision detection - Objects interact when they touch
+- [ ] Gravitational waves - Ripple effects from orbiting objects
+- [ ] Relativistic effects - Time dilation, length contraction at high speeds
+- [ ] N-body problem solver - More accurate multi-object physics
+- [ ] Tidal forces - Particle stretching near massive objects
+- [ ] Accretion disks - Swirling matter around black holes
+
+## Orbital Features
+
+- [ ] Elliptical orbits - Not just circular
+- [ ] 3D orbits - Inclined orbital planes
+- [ ] Lagrange points - Show L1-L5 stability points
+- [ ] Orbital decay - Gradual spiral inward
+- [ ] Escape velocity - Objects can break free from orbits
+- [ ] Orbital resonance - Lock objects in harmonic ratios
+
+## Interaction & Controls
+
+- [ ] Click to add objects - Place objects directly in 3D space
+- [ ] Drag objects - Move them with mouse
+- [ ] Object merging - Combine objects when they collide
+- [ ] Time controls - Rewind, fast-forward, step-by-step
+- [ ] Bookmarks/snapshots - Save and load configurations
+- [ ] VR/AR support - Immersive viewing
+
+## Data & Analysis
+
+- [ ] Metrics dashboard - Real-time physics data
+- [ ] Energy calculations - Kinetic, potential, total energy
+- [ ] Momentum tracking - Conservation visualization
+- [ ] Orbit predictions - Show future paths
+- [ ] Export data - Save simulation data as CSV/JSON
+- [ ] Graphs/charts - Plot values over time
+
+## Educational Features
+
+- [ ] Guided tours - Step-by-step demonstrations
+- [ ] Quiz mode - Test understanding of concepts
+- [ ] Annotations - Label objects and phenomena
+- [ ] Comparison mode - Side-by-side simulations
+- [ ] Historical scenarios - Famous orbital systems (Apollo, Voyager, etc.)
+- [ ] Challenge mode - Achieve specific configurations
+
+## Performance & Quality
+
+- [ ] WebGL 2.0/WebGPU - Better performance
+- [ ] Instanced rendering - More particles efficiently
+- [ ] LOD system - Adaptive detail based on zoom
+- [ ] Spatial partitioning - Octree for faster calculations
+- [ ] Web Workers - Offload physics to background thread
+- [ ] Progressive loading - Start fast, add detail
+
+## User Experience
+
+- [ ] Mobile support - Touch controls, responsive UI
+- [ ] Keyboard shortcuts - Power user features
+- [ ] Themes - Dark/light mode, color schemes
+- [ ] Accessibility - Screen reader support, high contrast
+- [ ] Localization - Multiple languages
+- [ ] Tutorial system - Interactive onboarding
+
+## Social & Sharing
+
+- [ ] Share configurations - URL parameters for setups
+- [ ] Screenshot/video export - Capture animations
+- [ ] Leaderboards - Most creative configurations
+- [ ] Community presets - User-submitted systems
+- [ ] Embed mode - Use in other websites
+
+## Advanced Physics
+
+- [ ] General relativity - Curved spacetime geodesics
+- [ ] Dark matter - Invisible mass effects
+- [ ] Quantum effects - Uncertainty visualization
+- [ ] Electromagnetic forces - Charged particles
+- [ ] Strong/weak forces - Nuclear interactions (very close range)
+
+---
+
+**Total**: ~60+ potential features across 10 categories
+
+**Priority**: Start with Visual Enhancements and Interaction & Controls for immediate user impact
